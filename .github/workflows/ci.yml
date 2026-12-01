@@ -42,10 +42,17 @@ jobs:
             printf '%s\n' "$files"
             exit 1
           fi
+      - name: Verify generated error catalogs
+        run: |
+          go generate ./src/api/pkg/errcode
+          git diff --exit-code
+      - name: Build
+        run: go build ./...
       - name: Vet
         run: go vet ./...
       - name: Unit and PostgreSQL 18 integration tests
         env:
+          LATHE_CORE_TEST_DATABASE_URL: postgres://lathe_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres?sslmode=disable
           LATHE_TEST_DATABASE_URL: postgres://lathe_test@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres?sslmode=disable
         run: go test -v ./...
 

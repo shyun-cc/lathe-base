@@ -1,4 +1,5 @@
 import { parse, stringify } from 'lossless-json'
+import { ERR_CODE, reloadCodes } from './generated/errorCodes.gen'
 import { ref } from 'vue'
 
 export type ID = number | bigint
@@ -16,9 +17,11 @@ export function setToken(value: string) {
 }
 
 export class RequestError extends Error {
-  constructor(message: string, public status: number) {
+  constructor(message: string, public status: number, public code = status) {
     super(message)
   }
+
+  get reloadRequired() { return reloadCodes.has(this.code) }
 }
 
 export async function request<T>(path: string, body?: unknown, method = body === undefined ? 'GET' : 'POST', credential = token.value): Promise<T> {
@@ -38,7 +41,7 @@ export async function request<T>(path: string, body?: unknown, method = body ===
   }
   if (response.status === 401) {
     if (credential === token.value) setToken('')
-    throw new RequestError('访问令牌无效或已失效。', 401)
+    throw new RequestError('访问令牌无效或已失效。', 401, ERR_CODE.SESSION_EXPIRED)
   }
   let envelope: { code: number; data: T; message?: string }
   try {
@@ -52,7 +55,7 @@ export async function request<T>(path: string, body?: unknown, method = body ===
     throw new RequestError('服务返回了无法读取的响应。', response.status)
   }
   if (!response.ok || envelope.code !== 0) {
-    throw new RequestError(envelope.message || '请求失败。', response.status)
+    throw new RequestError(envelope.message || '请求失败。', response.status, envelope.code)
   }
   return envelope.data
 }

@@ -49,3 +49,7 @@ go test ./...
 - [版本庫協作規範](AGENTS.md)
 
 母版採用 [Apache License 2.0](LICENSE) 開源授權。
+
+### v1 核心開發基線
+
+v1 使用獨立資料庫。將 `DATABASE_URL` 設為空的 PostgreSQL 18 資料庫後執行 `go run ./src/api/cmd/core migrate`。開發者可在[擴充範例](extensions/README.md)查看單據契約。執行 `npm ci --prefix apps/web` 後執行 `make agent-check`。將 `LATHE_CORE_TEST_DATABASE_URL` 設為獨立測試資料庫，可一併驗證附件、工作和庫存的並行限制。
