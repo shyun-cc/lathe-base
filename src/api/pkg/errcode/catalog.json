@@ -1,0 +1,182 @@
+[
+  {
+    "code": 40001,
+    "name": "InvalidInput",
+    "reload": false
+  },
+  {
+    "code": 40002,
+    "name": "DateRange",
+    "reload": false
+  },
+  {
+    "code": 40003,
+    "name": "InvalidUUID",
+    "reload": false
+  },
+  {
+    "code": 40101,
+    "name": "SessionExpired",
+    "reload": false
+  },
+  {
+    "code": 40102,
+    "name": "SessionReplaced",
+    "reload": false
+  },
+  {
+    "code": 40103,
+    "name": "AccountChanged",
+    "reload": false
+  },
+  {
+    "code": 40301,
+    "name": "PermissionDenied",
+    "reload": false
+  },
+  {
+    "code": 40302,
+    "name": "ScopeChanged",
+    "reload": false
+  },
+  {
+    "code": 40303,
+    "name": "DelegationExceeded",
+    "reload": false
+  },
+  {
+    "code": 40304,
+    "name": "ProtectedAdministrator",
+    "reload": false
+  },
+  {
+    "code": 40318,
+    "name": "TerminalDisabled",
+    "reload": false
+  },
+  {
+    "code": 40901,
+    "name": "VersionConflict",
+    "reload": true
+  },
+  {
+    "code": 40905,
+    "name": "PayloadConflict",
+    "reload": false
+  },
+  {
+    "code": 40911,
+    "name": "RootExists",
+    "reload": false
+  },
+  {
+    "code": 40912,
+    "name": "DepartmentInUse",
+    "reload": false
+  },
+  {
+    "code": 40913,
+    "name": "DuplicateCode",
+    "reload": false
+  },
+  {
+    "code": 40914,
+    "name": "RecordInUse",
+    "reload": false
+  },
+  {
+    "code": 40921,
+    "name": "TaskLimit",
+    "reload": false
+  },
+  {
+    "code": 40922,
+    "name": "ExportLimit",
+    "reload": false
+  },
+  {
+    "code": 40923,
+    "name": "PrintDisabled",
+    "reload": false
+  },
+  {
+    "code": 40924,
+    "name": "ReplayForbidden",
+    "reload": false
+  },
+  {
+    "code": 40925,
+    "name": "WorkerUnavailable",
+    "reload": false
+  },
+  {
+    "code": 40931,
+    "name": "InsufficientStock",
+    "reload": false
+  },
+  {
+    "code": 40932,
+    "name": "InvalidDocumentState",
+    "reload": false
+  },
+  {
+    "code": 40933,
+    "name": "ReverseForbidden",
+    "reload": false
+  },
+  {
+    "code": 40934,
+    "name": "RecountRequired",
+    "reload": true
+  },
+  {
+    "code": 40935,
+    "name": "WarehouseFrozen",
+    "reload": false
+  },
+  {
+    "code": 40936,
+    "name": "CountVersionConflict",
+    "reload": true
+  },
+  {
+    "code": 40951,
+    "name": "InvalidAttachment",
+    "reload": false
+  },
+  {
+    "code": 40952,
+    "name": "InvalidUploadLink",
+    "reload": false
+  },
+  {
+    "code": 40961,
+    "name": "MissingSecret",
+    "reload": false
+  },
+  {
+    "code": 40962,
+    "name": "SettingsVersionConflict",
+    "reload": true
+  },
+  {
+    "code": 40970,
+    "name": "InspectionState",
+    "reload": false
+  },
+  {
+    "code": 40971,
+    "name": "InspectionVersionConflict",
+    "reload": true
+  },
+  {
+    "code": 40972,
+    "name": "SalesVersionConflict",
+    "reload": true
+  },
+  {
+    "code": 40973,
+    "name": "ShipmentLimit",
+    "reload": false
+  }
+]

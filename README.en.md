@@ -49,3 +49,7 @@ To run outside Compose, set `DATABASE_URL` to your PostgreSQL connection string 
 - [Repository guidelines](AGENTS.md)
 
 Lathe Base is licensed under [Apache License 2.0](LICENSE).
+
+### v1 core development
+
+The v1 core uses a separate database. Set `DATABASE_URL` to an empty PostgreSQL 18 database and run `go run ./src/api/cmd/core migrate`. See the [extension example](extensions/README.md) for document contracts. Run `npm ci --prefix apps/web` followed by `make agent-check`. Set `LATHE_CORE_TEST_DATABASE_URL` to a dedicated test database to include the attachment, task and inventory concurrency checks.

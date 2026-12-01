@@ -49,3 +49,7 @@ go test ./...
 - [仓库协作规范](AGENTS.md)
 
 母版以 [Apache License 2.0](LICENSE) 开源。
+
+### v1 核心开发基线
+
+v1 使用独立数据库。对空 PostgreSQL 18 数据库设置 `DATABASE_URL` 后执行 `go run ./src/api/cmd/core migrate`。开发者可在 [扩展示例](extensions/README.md) 查看单据契约。运行 `npm ci --prefix apps/web` 后执行 `make agent-check`。设置 `LATHE_CORE_TEST_DATABASE_URL` 为独立测试数据库可同时验证附件、任务和库存的并发约束。
